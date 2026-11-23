@@ -1,0 +1,27 @@
+from pydantic_settings import BaseSettings , SettingsConfigDict
+from pydantic import SecretStr
+
+
+
+
+
+class Settings(BaseSettings):
+    # --- Secrets (no default: app must fail if missing) ---
+    groq_api_key : SecretStr  
+
+    embeding_model : str = "BAAI/bge-small-en-v1.5"
+    rernak_model : str = "BAAI/bge-reranker-v2-m3"
+    #---- CHUNKING-----
+    CHUNK_SIZE : int = 500  
+    CHUNK_OVERLAP : int = 30
+
+    # ------Retrieval------
+    top_k : int = 3
+
+    model_config = SettingsConfigDict(
+        env_file = ".env",
+        extra = "ignore"
+    )
+
+settings = Settings()
+
