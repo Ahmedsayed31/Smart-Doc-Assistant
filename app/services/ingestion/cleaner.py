@@ -1,0 +1,27 @@
+import re
+
+def clean_text(pages: list[tuple[int, str | None]]) -> list[tuple[int, str]]:
+    """Remove extraction noise while preserving content."""
+    cleaned_pages = []
+
+    for page_number ,text in pages:
+        text = text or ""
+        lines=[]
+
+        for line in text.splitlines():
+            # Remove lines containing only bullet characters or whitespace
+            if re.fullmatch(r"[\s•●▪◦‣∙·*-]*", line):
+                continue
+
+            # Remove lines containing only a page number
+            if re.fullmatch(r"\s*\d+\s*", line):
+                continue
+
+            # Remove trailing whitespace
+            lines.append(line.rstrip())
+
+        # Collapse repeated blank lines to one
+        cleaned_text = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+        cleaned_pages.append((page_number,cleaned_text))
+
+    return cleaned_pages
