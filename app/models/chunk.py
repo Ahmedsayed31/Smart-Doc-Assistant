@@ -8,3 +8,8 @@ class Chunk :
     text :str 
     source : str
     page : str 
+
+@dataclass(frozen=True)
+class ScoredChunk :
+    chunk : Chunk
+    score : float

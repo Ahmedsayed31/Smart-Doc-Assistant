@@ -1,4 +1,7 @@
 import re
+import logging
+
+logger = logging.getLogger(__name__)
 
 def clean_text(pages: list[tuple[int, str | None]]) -> list[tuple[int, str]]:
     """Remove extraction noise while preserving content."""
@@ -22,6 +25,12 @@ def clean_text(pages: list[tuple[int, str | None]]) -> list[tuple[int, str]]:
 
         # Collapse repeated blank lines to one
         cleaned_text = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
-        cleaned_pages.append((page_number,cleaned_text))
+
+        if not cleaned_text:
+        # Skip empty pages, but leave a trace so we know it happened
+            logger.warning("Page %d is empty after cleaning, skipping it", page_number)
+            continue
+        cleaned_pages.append((page_number, cleaned_text))
+        
 
     return cleaned_pages

@@ -1,4 +1,4 @@
-from pydantic_settings import BaseSettings , SettingsConfigDict
+from pydantic_settings import BaseSettings , SettingsConfigDict  # pyright: ignore[reportMissingImports]
 from pydantic import SecretStr
 
 
@@ -23,5 +23,5 @@ class Settings(BaseSettings):
         extra = "ignore"
     )
 
-settings = Settings()
-
+def settings():
+    return Settings()

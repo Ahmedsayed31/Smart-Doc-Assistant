@@ -1,15 +1,16 @@
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from ...core import settings
 from .loader import load_pdf
+from app.core import settings
 from .cleaner import clean_text
-from ...models import Chunk
+from app.models import Chunk
 
-def chunk_pages(pages : list [tuple[int , str]], source : str):
+def chunk_pages(pages : list [tuple[int , str]], source : str,settings =settings):
     """ split cleaned page texts into chunk objects with metadata"""
 
+    setting = settings()
     splitter = RecursiveCharacterTextSplitter(
-        chunk_size = settings.CHUNK_SIZE,
-        chunk_overlap = settings.CHUNK_OVERLAP 
+        chunk_size = setting.CHUNK_SIZE,
+        chunk_overlap = setting.CHUNK_OVERLAP 
     )
 
     chunks = []
@@ -27,11 +28,3 @@ def chunk_pages(pages : list [tuple[int , str]], source : str):
                 )
     return chunks 
 
-
-text = load_pdf("Tips Hindawi University Info.pdf")
-
-cleaned_text = clean_text(text)
-
-chunks = chunk_pages(cleaned_text , "malokty")
-
-print(chunks[1:5])
