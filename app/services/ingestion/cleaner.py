@@ -1,6 +1,6 @@
 import re
 import logging
-
+import unicodedata
 logger = logging.getLogger(__name__)
 
 def clean_text(pages: list[tuple[int, str | None]]) -> list[tuple[int, str]]:
@@ -9,6 +9,7 @@ def clean_text(pages: list[tuple[int, str | None]]) -> list[tuple[int, str]]:
 
     for page_number ,text in pages:
         text = text or ""
+        text = unicodedata.normalize("NFKC", text)
         lines=[]
 
         for line in text.splitlines():
@@ -34,3 +35,16 @@ def clean_text(pages: list[tuple[int, str | None]]) -> list[tuple[int, str]]:
         
 
     return cleaned_pages
+
+from app.core import settings
+from app.services.ingestion.loader import load_pdf
+from pathlib import Path
+
+# pdf_path = Path("database/rag-lewis-2020.pdf")
+
+# pages = clean_text(load_pdf(pdf_path))
+
+# print("number of pages: ",len(pages))
+# print("=====================================")
+# print("content:", pages[7])
+

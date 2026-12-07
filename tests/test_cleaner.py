@@ -20,4 +20,11 @@ def test_skips_empty_pages():
     assert len(result) == 1
     assert result[0][0] == 2
 
+def test_normalizes_ligatures():
+    # \ufb01 and \ufb02 are the "fi" and "fl" ligature characters.
+    # Escapes are used so an editor can't silently convert them to plain letters.
+    pages = [(1, "signi\ufb01cant \ufb02exibility")]
+    result = clean_text(pages)
+    assert result[0][1] == "significant flexibility"
+
 

@@ -1,0 +1,234 @@
+[
+  {
+    "question": "How are Wikipedia articles divided into pieces for the knowledge source?",
+    "expected": [
+      "100-word chunks, to make a total of 21M documents"
+    ],
+    "answerable": true,
+    "style": "paraphrase"
+  },
+  {
+    "question": "Which library is used to build the vector search index?",
+    "expected": [
+      "build a single MIPS index using FAISS"
+    ],
+    "answerable": true,
+    "style": "paraphrase"
+  },
+  {
+    "question": "Which parts of the model are updated during fine-tuning?",
+    "expected": [
+      "only fine-tuning the query encoder BERTq and the BART generator"
+    ],
+    "answerable": true,
+    "style": "paraphrase"
+  },
+  {
+    "question": "Why do the authors avoid retraining the document encoder?",
+    "expected": [
+      "it requires the document index to be periodically updated"
+    ],
+    "answerable": true,
+    "style": "paraphrase"
+  },
+  {
+    "question": "What is the difference between RAG-Sequence and RAG-Token in how they pick documents?",
+    "expected": [
+      "The second approach, RAG-Token, can predict each target token based"
+    ],
+    "answerable": true,
+    "style": "paraphrase"
+  },
+  {
+    "question": "How many retrieved documents were used for RAG-Sequence in the QA test results?",
+    "expected": [
+      "we report test results using 50 retrieved documents"
+    ],
+    "answerable": true,
+    "style": "paraphrase"
+  },
+  {
+    "question": "Which decoding method was used for RAG-Sequence on QA, and why?",
+    "expected": [
+      "Thorough Decoding approach since answers are generally short"
+    ],
+    "answerable": true,
+    "style": "paraphrase"
+  },
+  {
+    "question": "What beam size was used for the generation tasks?",
+    "expected": [
+      "We use a beam size of four"
+    ],
+    "answerable": true,
+    "style": "literal"
+  },
+  {
+    "question": "How much CPU memory does the index need after compression?",
+    "expected": [
+      "reducing the CPU memory requirement to 36GB"
+    ],
+    "answerable": true,
+    "style": "paraphrase"
+  },
+  {
+    "question": "What hardware was used to train the RAG models?",
+    "expected": [
+      "distributing training across 8, 32GB NVIDIA V100 GPUs"
+    ],
+    "answerable": true,
+    "style": "paraphrase"
+  },
+  {
+    "question": "Can the model still answer correctly when the answer is in none of the retrieved passages?",
+    "expected": [
+      "achieving 11.8% accuracy in such"
+    ],
+    "answerable": true,
+    "style": "paraphrase"
+  },
+  {
+    "question": "How often is a gold evidence article among the top 10 retrieved for FEVER?",
+    "expected": [
+      "a gold article is present in the top 10 retrieved articles in 90% of cases"
+    ],
+    "answerable": true,
+    "style": "paraphrase"
+  },
+  {
+    "question": "Why did a keyword-based retriever work best on the fact verification task?",
+    "expected": [
+      "heavily entity-centric and thus well-suited for word overlap-based retrieval"
+    ],
+    "answerable": true,
+    "style": "paraphrase"
+  },
+  {
+    "question": "What goes wrong when the retriever collapses on some tasks?",
+    "expected": [
+      "and learn to retrieve the same documents regardless of the"
+    ],
+    "answerable": true,
+    "style": "paraphrase"
+  },
+  {
+    "question": "Is a separate reranker needed to reach top performance?",
+    "expected": [
+      "re-ranker nor extractive reader is necessary for state-of-the-art performance"
+    ],
+    "answerable": true,
+    "style": "paraphrase"
+  },
+  {
+    "question": "How many pairs of generations were judged in the human evaluation?",
+    "expected": [
+      "human evaluation results, over 452"
+    ],
+    "answerable": true,
+    "style": "paraphrase"
+  },
+  {
+    "question": "How many world leaders were used to test swapping the index?",
+    "expected": [
+      "We prepare a list of 82 world leaders"
+    ],
+    "answerable": true,
+    "style": "paraphrase"
+  },
+  {
+    "question": "What score does the comparable-size T5 model get on Natural Questions?",
+    "expected": [
+      "which achieves a score of 28.9 EM on Natural Questions"
+    ],
+    "answerable": true,
+    "style": "paraphrase"
+  },
+  {
+    "question": "Why is the document index easy for people to inspect and edit?",
+    "expected": [
+      "human-readable, lending a form of"
+    ],
+    "answerable": true,
+    "style": "paraphrase"
+  },
+  {
+    "question": "Does training with 5 versus 10 retrieved documents change results much?",
+    "expected": [
+      "we do not observe significant differences in performance"
+    ],
+    "answerable": true,
+    "style": "paraphrase"
+  },
+  {
+    "question": "In the Jeopardy human evaluation, how often was BART judged better on factuality and specificity?",
+    "expected": [
+      "BART better 7.1% 16.8%"
+    ],
+    "answerable": true,
+    "style": "table"
+  },
+  {
+    "question": "In what share of cases were both systems poor on factuality and specificity?",
+    "expected": [
+      "Both poor 17.7% 6.9%"
+    ],
+    "answerable": true,
+    "style": "table"
+  },
+  {
+    "question": "How diverse are RAG-Token generations by distinct tri-gram ratio?",
+    "expected": [
+      "RAG-Token 77.8% 46.8%"
+    ],
+    "answerable": true,
+    "style": "table"
+  },
+  {
+    "question": "What is the distinct tri-gram ratio of the human-written gold text?",
+    "expected": [
+      "Gold 89.6% 90.0%"
+    ],
+    "answerable": true,
+    "style": "table"
+  },
+  {
+    "question": "What scores did RAG-Sequence get in the open-domain QA test table?",
+    "expected": [
+      "RAG-Seq. 44.5 56.8/68.0 45.2 52.2"
+    ],
+    "answerable": true,
+    "style": "table"
+  },
+  {
+    "question": "What did the closed-book T5-11B model with salient span masking score?",
+    "expected": [
+      "T5-11B+SSM[52] 36.6 - /60.5 44.7 -"
+    ],
+    "answerable": true,
+    "style": "table"
+  },
+  {
+    "question": "What is the latency in milliseconds of one RAG query?",
+    "expected": [],
+    "answerable": false,
+    "style": "near_miss"
+  },
+  {
+    "question": "How much did it cost in dollars to train the RAG models?",
+    "expected": [],
+    "answerable": false,
+    "style": "near_miss"
+  },
+  {
+    "question": "How accurate is RAG on questions asked in Arabic?",
+    "expected": [],
+    "answerable": false,
+    "style": "near_miss"
+  },
+  {
+    "question": "How do I bake a cake?",
+    "expected": [],
+    "answerable": false,
+    "style": "off_topic"
+  }
+]
