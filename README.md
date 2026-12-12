@@ -41,9 +41,9 @@ TODO: paste the short folder tree (app/, eval/, tests/, ...).
 
 - [x] Phase 1: project setup and configuration
 - [x] Phase 2: document processing (loader, cleaner, chunker)
-- [ ] Phase 3: embeddings
-- [ ] Phase 4: vector database
-- [ ] Phase 5: retrieval (BM25 done, dense and hybrid pending)
+- [x] Phase 3: embeddings
+- [x] Phase 4: vector database
+- [x] Phase 5: retrieval (BM25 done, dense and hybrid pending)
 - [ ] Evaluation, reranking, LLM, API, UI, Docker
 
 Experiment notes live in `docs/experiments.md`.

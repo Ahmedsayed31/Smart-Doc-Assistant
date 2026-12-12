@@ -11,6 +11,7 @@ class Settings(BaseSettings):
 
     embedding_model : str = "BAAI/bge-small-en-v1.5"
     rerank_model : str = "BAAI/bge-reranker-v2-m3"
+    groq_model: str = "llama-3.3-70b-versatile"
     #---- CHUNKING-----
     CHUNK_SIZE : int = 500  
     CHUNK_OVERLAP : int = 30
