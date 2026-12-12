@@ -88,13 +88,34 @@ Command (prints only the OVERALL block for each run):
 about 0.04 of Recall. A difference smaller than about 0.08 (two questions) is
 noise on this dataset.
 
-**Conclusion:** TODO (compare with the hypothesis: which parts were right, which were wrong, and why).
 
 ---
+## Experiment 2: dense and hybrid (chunk_size=500, overlap=75, top_k=5, 160 chunks)
 
-## Next experiments (not run yet)
+| Retriever | Recall@5 | MRR | Refusal |
+|---|---|---|---|
+| BM25 | 0.808 | 0.651 | 1/4 |
+| Dense (bge-small-en-v1.5) | 0.654 | 0.446 | 0/4 |
+| Hybrid (RRF) | 0.885 | 0.672 | 0/4 |
 
-- Dense retrieval vs BM25 (needs the embedding model downloaded).
-- Hybrid retrieval with RRF vs each retriever alone.
-- With and without a reranker.
-- Re-run the 6 baseline failures and check whether each one is fixed.
+Per-question view: BM25 and dense fail on different questions.
+Hybrid recovered all 8 questions where they disagreed and lost none that BM25 won.
+Dense fixed 2 vocabulary-mismatch failures (collapses, reranker) but lost 6 questions about specific values.
+All three miss 3 questions (FAISS, keyword-based/BM25, human-readable). Cause not yet confirmed (chunk cut vs weak embeddings).
+Dense and hybrid never refuse (0/4): refusal must come from a reranker threshold and the prompt.
+
+## Experiment 3: full retrieval pipeline (chunk_size=500, overlap=75, top_k=5, candidates=20)
+
+| Retriever | Recall@5 | MRR | Refusal |
+|---|---|---|---|
+| BM25 | 0.808 | 0.651 | 1/4 |
+| Dense (bge-small-en-v1.5) | 0.654 | 0.446 | 0/4 |
+| Hybrid (RRF) | 0.885 | 0.672 | 0/4 |
+| Hybrid + rerank | 0.962 | 0.863 | 0/4 |
+
+- Reranking gave the clearest gain in MRR: 0.672 to 0.863. The Recall gain is +2 questions, within noise on 26 questions.
+- Bug found and fixed: the reranker was first given only k candidates instead of 20, so it could only reorder, not recover missed chunks.
+- An earlier run with unrecorded settings gave MRR 0.833 for the same pipeline. It is not comparable and is discarded.
+- No retriever refuses on its own (0/4 for dense, hybrid, rerank). Refusal must come from a threshold and the prompt.
+- Rerank scores of the top chunk overlapped between unanswerable and weak answerable questions (measured before the final run, with only 4 unanswerable questions), so no threshold is chosen yet. Decide it with the prompt, with at least 12 unanswerable questions.
+

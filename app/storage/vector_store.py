@@ -7,7 +7,7 @@ class ChromaStore:
         # "cosine" tells Chroma to measure distance as 1 - cosine similarity
         self.collection = client.get_or_create_collection(  
             name = collection_name,
-            metadata = {"hnsw:space","cosine"}
+            metadata = {"hnsw:space":"cosine"}
         )
         
     def add_chunks(self,chunks:list[Chunk],embeddings:list[list[float]]) -> None :
@@ -26,7 +26,7 @@ class ChromaStore:
         if n == 0:
             return []
         
-        res = self.collection.query(query_embedding=[query_embedding],n_results = n)
+        res = self.collection.query(query_embeddings=[query_embedding],n_results = n)
         ids , docs = res["ids"][0],res["documents"][0]
         meta ,dists = res["metadatas"][0] , res["distances"][0]
 
