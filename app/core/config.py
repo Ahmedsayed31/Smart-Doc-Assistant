@@ -2,9 +2,6 @@ from pydantic_settings import BaseSettings , SettingsConfigDict  # pyright: igno
 from pydantic import SecretStr
 
 
-
-
-
 class Settings(BaseSettings):
     # --- Secrets (no default: app must fail if missing) ---
     groq_api_key : SecretStr  
