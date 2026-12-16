@@ -230,5 +230,15 @@
     "expected": [],
     "answerable": false,
     "style": "off_topic"
-  }
+  },
+  {"question": "What learning rate was used to fine-tune the BART generator?", "expected": [], "answerable": false, "style": "near_miss"},
+  {"question": "What batch size was used when training the retriever and the generator?", "expected": [], "answerable": false, "style": "near_miss"},
+  {"question": "How many layers does the BART-large generator have?", "expected": [], "answerable": false, "style": "near_miss"},
+  {"question": "How many hours did it take to train the RAG models?", "expected": [], "answerable": false, "style": "near_miss"},
+  {"question": "What random seed was used for the experiments?", "expected": [], "answerable": false, "style": "near_miss"},
+  {"question": "What dropout rate was applied during training of the RAG models?", "expected": [], "answerable": false, "style": "near_miss"},
+  {"question": "For how many epochs were the RAG models trained?", "expected": [], "answerable": false, "style": "near_miss"},
+  {"question": "What maximum sequence length was used for the retrieved passages?", "expected": [], "answerable": false, "style": "near_miss"},
+  {"question": "How many tokens per second can RAG generate on a CPU?", "expected": [], "answerable": false, "style": "near_miss"},
+  {"question": "What weight decay was used with the Adam optimizer?", "expected": [], "answerable": false, "style": "near_miss"}
 ]
