@@ -7,7 +7,7 @@ class Chunk :
     chunk_id : str
     text :str 
     source : str
-    page : str 
+    page : int 
 
 @dataclass(frozen=True)
 class ScoredChunk :

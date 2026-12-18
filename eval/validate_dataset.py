@@ -26,7 +26,7 @@ def main():
         
         for snippet in item["expected"]:
             if snippet not in full_text:
-                print(f"the question {item["question"]} and {snippet} is missing")
+                print(f"the question {item['question']} and {snippet} is missing")
                 problems +=1
 
     print(f"Checked {len(dataset)} questions, {problems} problem(s)")

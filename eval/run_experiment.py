@@ -1,7 +1,6 @@
-import numpy as np
 import json
 from pathlib import Path
-from app.core import settings
+from app.core.config import settings
 from statistics import mean
 
 
@@ -24,10 +23,9 @@ from collections import defaultdict
 
 PDF_PATH = Path("database/rag-lewis-2020.pdf")
 DATASET_PATH = Path("eval/dataset_rag_paper.json")
-settings = settings()
-k = settings.top_k
+cfg = settings()
 
-def evaluate(retriever: BM25Retriever, dataset: list[dict],k: int = k):
+def evaluate(retriever: BM25Retriever, dataset: list[dict],k: int = cfg.top_k):
     precision , recalls , rss = [], [], []
     refused_correctly = 0
     unanswerable_total  = 0
@@ -39,7 +37,7 @@ def evaluate(retriever: BM25Retriever, dataset: list[dict],k: int = k):
 
     for item in dataset:
 
-        results = retriever.retrieve(query=item["question"],k=k)
+        results = retriever.retrieve(query=item["question"],k=cfg.top_k)
         if not item["answerable"]:
             unanswerable_total +=1
             if not results :
@@ -48,8 +46,8 @@ def evaluate(retriever: BM25Retriever, dataset: list[dict],k: int = k):
                 not_refused.append(item["question"])
             continue
 
-        prec = precision_at_k(results=results,expected=item["expected"],k=k)
-        rec = recall_at_k(results=results,expected=item["expected"],k=k)
+        prec = precision_at_k(results=results,expected=item["expected"],k=cfg.top_k)
+        rec = recall_at_k(results=results,expected=item["expected"],k=cfg.top_k)
         RR = reciprocal_rank(results=results,expected=item["expected"])
 
         per_style[item["style"]]["recall"].append(rec)
@@ -104,10 +102,10 @@ def main():
 
     for name, retriever in [("bm25", bm25), ("dense", dense), ("hybrid", hybrid),("Rerank + Hybrid",reranked)]:
         print(f"\n################ {name.upper()} ################")
-        evaluate(retriever, dataset, k=settings.top_k)
+        evaluate(retriever, dataset, k=cfg.top_k)
 
     retrievers = {"bm25": bm25, "dense": dense, "hybrid": hybrid,"Rerank + Hybrid":reranked}
-    scores = {name: per_question_recall(r, dataset, settings.top_k) for name, r in retrievers.items()}
+    scores = {name: per_question_recall(r, dataset, cfg.top_k) for name, r in retrievers.items()}
 
     print("\n########## QUESTIONS WHERE THEY DISAGREE ##########")
     for question in scores["bm25"]:
@@ -122,15 +120,15 @@ def main():
 
 
 
-    # answerable_scores, unanswerable_scores = [], []
-    # for item in dataset:
-    #     top = reranked.retrieve(item["question"],1)
-    #     score = top[0].score if top else None
-    #     (answerable_scores if item["answerable"] else unanswerable_scores).append(score)
+    answerable_scores, unanswerable_scores = [], []
+    for item in dataset:
+        top = reranked.retrieve(item["question"],1)
+        score = top[0].score if top else None
+        (answerable_scores if item["answerable"] else unanswerable_scores).append(score)
 
         
-    # print("answerable   :", sorted(round(s, 3) for s in answerable_scores))
-    # print("unanswerable :", sorted(round(s, 3) for s in unanswerable_scores))
+    print("answerable   :", sorted(round(s, 3) for s in answerable_scores))
+    print("unanswerable :", sorted(round(s, 3) for s in unanswerable_scores))
 
 
 if __name__=="__main__":

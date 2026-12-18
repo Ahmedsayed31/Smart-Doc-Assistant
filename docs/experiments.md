@@ -119,3 +119,21 @@ Dense and hybrid never refuse (0/4): refusal must come from a reranker threshold
 - No retriever refuses on its own (0/4 for dense, hybrid, rerank). Refusal must come from a threshold and the prompt.
 - Rerank scores of the top chunk overlapped between unanswerable and weak answerable questions (measured before the final run, with only 4 unanswerable questions), so no threshold is chosen yet. Decide it with the prompt, with at least 12 unanswerable questions.
 
+
+## Experiment 5: rerank scores of the top chunk for 14 unanswerable questions
+
+Scores: 0.0, 0.006, 0.009, 0.012, 0.021, 0.045, 0.045, 0.066, 0.137, 0.172, 0.21, 0.242, 0.294, 0.35
+
+| min_score | unanswerable refused | answerable refused by mistake |
+|---|---|---|
+| 0.05 | 7/14 | 1/26 |
+| 0.1 | 8/14 | 3/26 |
+| 0.2 | 10/14 | 4/26 |
+| 0.3 | 13/14 | 5/26 |
+| 0.36 | 14/14 | 5/26 |
+
+(answerable counts come from the earlier score list, measured with possibly different settings)
+
+- No threshold separates the two groups. Catching all 14 would cost about 5 of 26 answerable questions.
+- The highest unanswerable scores (0.21 to 0.35) are topic-related chunks: the reranker measures relevance to the topic, not whether the answer is present. The prompt has to catch those.
+- Decision: keep min_score=0.0 for now. If a floor is needed, 0.05 is the candidate. Decide after measuring the prompt on all 40 questions.

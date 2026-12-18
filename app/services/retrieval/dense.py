@@ -1,5 +1,4 @@
 """Dense (semantic) retriever: embed the query, find the nearest chunks."""
-from multiprocessing.spawn import import_main_path
 from app.models.chunk import ScoredChunk
 from app.services.retrieval.base import Retriever
 from app.storage.vector_store import ChromaStore
@@ -13,6 +12,6 @@ class DenseRetriever(Retriever):
         self.store = store
 
     def retrieve(self, query: str, k: int) -> list[ScoredChunk]:
-        query_emebdding = self.embedder.embed_query(query)
+        query_embedding = self.embedder.embed_query(query)
         
-        return self.store.search(query_embedding=query_emebdding,k=k)
+        return self.store.search(query_embedding=query_embedding,k=k)

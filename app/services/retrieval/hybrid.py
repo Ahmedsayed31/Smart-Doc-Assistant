@@ -15,13 +15,12 @@ class HybridRetriever(Retriever):
         chunk_by_id : dict[str, Chunk] = {}
 
         for retriver in self.retreivers:
-            results = retriver.retrieve(query=query,k=k)
+            results = retriver.retrieve(query=query,k=self.candidates)
 
             for rank , result in enumerate(results , start=1):
                 chunk_id = result.chunk.chunk_id
                 chunk_by_id[chunk_id] = result.chunk
 
-                res = result.score 
                 scores[chunk_id] = scores.get(chunk_id,0) + 1 /(rank+self.rrf_k)
         
         ranked_ids = sorted(scores,key= lambda chunk_id : scores[chunk_id],reverse=True)[:k]

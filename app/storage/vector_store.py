@@ -41,8 +41,36 @@ class ChromaStore:
             results.append(ScoredChunk(chunk=chunk,score=score))
         return results
 
-    def delet_source(self,source:str)-> None:
+    def delete_source(self,source:str)-> None:
         self.collection.delete(where={"source":source})
+
+    
+    def has_source(self , source:str)-> bool :
+        res = self.collection.get(where={"source":source},limit=1)
+        return len(res["ids"])>0
+
+    def list_sources(self) -> dict[str, int]:
+        """Return {source: number_of_chunks} for every stored document."""
+        res = self.collection.get(include=["metadatas"])
+        counts: dict[str, int] = {}
+        for meta in res["metadatas"]:
+            counts[meta["source"]] = counts.get(meta["source"], 0) + 1
+        return counts
+    
+    def get_all_chunks(self) -> list[Chunk]:
+        """Read every stored chunk back; used to rebuild the BM25 index."""
+        res = self.collection.get(include=["documents","metadatas"])
+        chunks=[]
+        for chunk_id , text , meta in zip(res["ids"],res["documents"],res["metadatas"]):
+            chunks.append(Chunk(
+                chunk_id=chunk_id,
+                text=text,
+                source=meta["source"],
+                page=meta["page"]
+            ))
+        return chunks
+
+
 
 
         
