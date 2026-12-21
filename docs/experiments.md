@@ -120,6 +120,23 @@ Dense and hybrid never refuse (0/4): refusal must come from a reranker threshold
 - Rerank scores of the top chunk overlapped between unanswerable and weak answerable questions (measured before the final run, with only 4 unanswerable questions), so no threshold is chosen yet. Decide it with the prompt, with at least 12 unanswerable questions.
 
 
+## Experiment 4: answer-level refusal (full pipeline, min_score=0.0, Groq openai/gpt-oss-20b)
+
+- Unanswerable questions refused: 4/4 (the prompt alone, no threshold).
+- Answerable questions refused by mistake: 2/26.
+  1. "document index easy to inspect and edit": the right chunk was not in the top-5
+     (top rerank score 0.034). Refusing was correct; this is a retrieval miss.
+  2. "scores RAG-Sequence get in the open-domain QA table": the chunk with the snippet
+     was in the top-5, yet the LLM refused. Likely cause (unconfirmed): flat table text.
+- Decision: do not loosen the prompt for one question; it could break the 4/4 refusal.
+- Only refusals were measured. Correctness of the answered questions is not measured yet.
+
+## Dataset update: 10 more unanswerable near-miss questions (now 40 questions)
+
+- Each new question was checked against the cleaned paper text: no answer found for any.
+- Earlier refusal figures (1/4, 0/4, 4/4) were measured on 4 questions and are not
+  comparable with results on 14.
+
 ## Experiment 5: rerank scores of the top chunk for 14 unanswerable questions
 
 Scores: 0.0, 0.006, 0.009, 0.012, 0.021, 0.045, 0.045, 0.066, 0.137, 0.172, 0.21, 0.242, 0.294, 0.35
@@ -132,8 +149,9 @@ Scores: 0.0, 0.006, 0.009, 0.012, 0.021, 0.045, 0.045, 0.066, 0.137, 0.172, 0.21
 | 0.3 | 13/14 | 5/26 |
 | 0.36 | 14/14 | 5/26 |
 
-(answerable counts come from the earlier score list, measured with possibly different settings)
+(answerable counts come from an earlier score list, measured with possibly different settings)
 
 - No threshold separates the two groups. Catching all 14 would cost about 5 of 26 answerable questions.
-- The highest unanswerable scores (0.21 to 0.35) are topic-related chunks: the reranker measures relevance to the topic, not whether the answer is present. The prompt has to catch those.
-- Decision: keep min_score=0.0 for now. If a floor is needed, 0.05 is the candidate. Decide after measuring the prompt on all 40 questions.
+- The highest unanswerable scores are topic-related chunks. The prompt has to catch those.
+- Decision: keep min_score=0.0. If a floor is needed, 0.05 is the candidate. Decide after
+  measuring the prompt on all 40 questions.

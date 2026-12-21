@@ -1,9 +1,13 @@
 """Generation service: builds the prompt and calls the Groq chat completion API."""
+import groq
 from groq import Groq
 
 from app.core.config import settings
 
-settings = settings()
+cfg = settings()
+
+class GenerationError(Exception):
+    """The language model call failed (network, rate limit, ...)."""
 
 NO_ANSWER = "I couldn't find this in the uploaded documents."
 
@@ -17,8 +21,8 @@ Rules:
 - Be concise."""
 
 class GenerationService:
-    def __init__(self,model_name:str = settings.groq_model):
-        self.client = Groq(api_key = settings.groq_api_key.get_secret_value())
+    def __init__(self,model_name:str = cfg.groq_model):
+        self.client = Groq(api_key = cfg.groq_api_key.get_secret_value())
         self.model_name = model_name
 
     def answer(self,question:str,context:str):
@@ -26,14 +30,18 @@ class GenerationService:
             return NO_ANSWER
         
         user_message = f"question:{question}\n\n context:{context}"
+        try :
+            response = self.client.chat.completions.create(
+                model = self.model_name,
+                messages = [
+                    {"role":"system","content":SYSTEM_PROMPT},
+                    {"role":"user","content":user_message}
+                ],
+                temperature=0
+            )
+        except groq.APIError as exc:
+            raise GenerationError(str(exc)) from exc
 
-        response = self.client.chat.completions.create(
-            model = self.model_name,
-            messages = [
-                {"role":"system","content":SYSTEM_PROMPT},
-                {"role":"user","content":user_message}
-            ],
-            temperature=0
-        )
+        
         
         return response.choices[0].message.content

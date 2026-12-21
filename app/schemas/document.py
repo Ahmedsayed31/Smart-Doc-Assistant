@@ -8,4 +8,4 @@ class DocumentInfo(BaseModel):
 
 class UploadResponse(BaseModel):
     source : str
-    chunks_added : str
+    chunks_added : int

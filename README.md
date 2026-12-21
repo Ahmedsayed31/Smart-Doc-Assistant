@@ -92,9 +92,10 @@ docs/           experiments log
 Retrieval is measured on a small hand-built dataset instead of by eye.
 
 - **Document:** the original RAG paper (19 pages).
-- **Dataset:** `eval/dataset_rag_paper.json`, 30 questions (26 answerable,
-4 unanswerable). Each answerable question has expected snippets copied
-verbatim from the cleaned text.
+- **Dataset:** `eval/dataset_rag_paper.json`, 40 questions (26 answerable,
+  14 unanswerable). Each answerable question has expected snippets copied
+  verbatim from the cleaned text. The 14 unanswerable ones are mostly
+  near-miss questions: they reuse words from the paper, but the answer is not in it.
 - **Relevance rule:** a chunk is relevant if it *contains* an expected snippet,
 so results do not depend on chunk ids and stay valid when chunk size changes.
 - **Metrics:** Precision@K, Recall@K, MRR (`eval/metrics.py`, unit-tested
@@ -147,25 +148,38 @@ and 800.
 
 ### Generation
 
-`GenerationService` sends the numbered context and the question to Groq with
-a system prompt that allows answers only from the context and defines one
-exact refusal sentence. Temperature is 0.
+`GenerationService` sends the numbered context and the question to Groq
+(`openai/gpt-oss-20b`) with a system prompt that allows answers only from the
+context and defines one exact refusal sentence. Temperature is 0.
+`RagPipeline` ties retrieval, context building and generation together and
+returns the answer, the sources actually used, and a `refused` flag.
 
-So far this was checked by hand on four questions (two answerable, two not).
-Both unanswerable ones were refused and the answerable ones were answered with
-citations. It has **not** yet been measured on the full dataset.
+Measured on the first 30 questions, with no score threshold:
+
+- Unanswerable questions refused: 4/4.
+- Answerable questions refused by mistake: 2/26. One was a retrieval miss
+  (the right chunk was not in the top-5, so refusing was correct). The other
+  had the right chunk in the top-5; a likely cause is flat table text, but this
+  is unconfirmed.
+
+Not measured yet: whether the 24 answered questions were answered correctly,
+and refusals on the 14 unanswerable questions of the extended set.
+
+**Refusal threshold:** the top reranker score of the 14 unanswerable questions
+ranges from 0.0 to 0.35 and overlaps with the weakest answerable questions.
+No threshold separates them, so none is set (`min_score=0.0`). The reranker
+measures relevance to the topic, not whether the answer is present.
 
 ### Known limitations
 
 - Chunking is done page by page, so a passage crossing a page break is split.
 - Tables are extracted as flat lines; column meaning is lost.
 - The tokenizer splits on hyphens and punctuation (`re-ranker` becomes `re`, `ranker`).
-- The evaluation set is small (30 questions, one document), so differences of
+- The evaluation set is small (40 questions, one document), so differences of
 one or two questions are noise.
-- Only 4 unanswerable questions exist, which is too few to choose a refusal
-threshold. The reranker scores of unanswerable and weak answerable questions
-overlapped, so no threshold is set yet.
-- BM25 is unreliable on documents with only a few chunks.
+- Refusal was measured on only 4 unanswerable questions; the extended set has 14
+  but its answer-level run is pending.
+- Uploaded PDFs are not stored; only their chunks are (in ChromaDB).- BM25 is unreliable on documents with only a few chunks.
 - The embedding model is English-only. Arabic documents are untested.
 - Citations written by the LLM are not always in the requested format.
 
@@ -178,10 +192,12 @@ overlapped, so no threshold is set yet.
 - [x] Reranking
 - [x] Evaluation set and metrics
 - [x] Context builder
-- [x] Generation (Groq), manually checked
-- [ ] RAG pipeline class and answer-level evaluation (refusals)
-- [ ] FastAPI backend
+- [x] Generation (Groq) and the RAG pipeline class (tested with fakes)
+- [x] Refusal check on the first 30 questions
+- [x] Ingestion service, API schemas, vector store extensions
+- [ ] Answer-level run on the 40-question set (needs internet for Groq)
+- [ ] FastAPI routes (in progress)
 - [ ] Streamlit frontend
-- [ ] Tests for edge cases, Docker
+- [ ] Edge-case tests, Docker
 
 Experiment notes live in `docs/experiments.md`.

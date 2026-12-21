@@ -5,6 +5,7 @@ from pydantic import SecretStr
 class Settings(BaseSettings):
     # --- Secrets (no default: app must fail if missing) ---
     groq_api_key : SecretStr  
+    chroma_dir: str = "database/chroma"    
 
     embedding_model : str = "BAAI/bge-small-en-v1.5"
     rerank_model : str = "BAAI/bge-reranker-v2-m3"
