@@ -18,7 +18,7 @@ from app.services.ingestion.chunker import chunk_pages
 from app.services.retrieval.sparse import BM25Retriever
 from eval.metrics import precision_at_k, recall_at_k, reciprocal_rank
 
-from app.core import settings
+from app.core.config import settings
 from app.services.generation import GenerationService
 from app.services.rag_pipeline import RagPipeline
 

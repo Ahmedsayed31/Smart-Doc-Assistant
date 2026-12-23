@@ -1,6 +1,5 @@
-from typing import Container
 from fastapi import Request
-from app.core import container
+from app.core.container import Container
 
 
 def get_container(request : Request)-> Container:

@@ -95,3 +95,4 @@ def test_too_short_question_is_422(monkeypatch):
     upload(client)
     response = client.post("/ask",json={"question":"hi"})
     assert response.status_code == 422
+    

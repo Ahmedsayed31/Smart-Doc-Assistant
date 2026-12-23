@@ -155,3 +155,13 @@ Scores: 0.0, 0.006, 0.009, 0.012, 0.021, 0.045, 0.045, 0.066, 0.137, 0.172, 0.21
 - The highest unanswerable scores are topic-related chunks. The prompt has to catch those.
 - Decision: keep min_score=0.0. If a floor is needed, 0.05 is the candidate. Decide after
   measuring the prompt on all 40 questions.
+
+
+  ## Experiment 6: answer-level run on the 40-question set (min_score=0.0, openai/gpt-oss-20b)
+
+- Unanswerable questions refused: 14/14 (the prompt alone).
+- Answerable questions refused by mistake: 2/26 (same two as before: one retrieval miss, one likely flat table).
+- Spot check by hand of N answered questions: matched the expected snippets. This is not a measured accuracy.
+- Decision: no reranker threshold (min_score=0.0). It would save some Groq calls on unanswerable questions
+  but cost about 1 of 26 answerable ones.
+- Limits: 14 unanswerable questions, one document, one question style.

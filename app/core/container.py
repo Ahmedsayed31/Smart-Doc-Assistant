@@ -1,5 +1,4 @@
 """Container: holds the heavy objects, created once, and rebuilds the retrieval pipeline."""
-from app.services import reranker
 import chromadb
 
 from app.core.config import settings
@@ -46,7 +45,7 @@ def build_real_container()-> Container:
         embedder=EmbeddingService(),
         reranker=RerankerService(),
         generator=GenerationService(),
-        store=GenerationService()
+        store=ChromaStore(client=client)
     )
 
         

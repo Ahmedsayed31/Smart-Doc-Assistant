@@ -1,6 +1,6 @@
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from .loader import load_pdf
-from app.core import settings
+from app.core.config import settings
 from .cleaner import clean_text
 from app.models import Chunk
 
