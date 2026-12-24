@@ -8,7 +8,7 @@ contain the answer, the assistant says so instead of guessing.
 > project: every design decision was measured on a small evaluation set instead
 > of guessed. Limitations are listed honestly at the end.
 
-![Alt text describing the image](image.png)
+![Alt text describing the image](artifacts/image.png)
 
 ## Features
 
