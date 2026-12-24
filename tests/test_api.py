@@ -96,3 +96,62 @@ def test_too_short_question_is_422(monkeypatch):
     response = client.post("/ask",json={"question":"hi"})
     assert response.status_code == 422
     
+def test_reupload_after_delete_works(monkeypatch):
+    client = make_client(monkeypatch)
+    upload(client)
+    client.delete("/documents/doc.pdf")
+
+    response = upload(client)
+
+    assert response.status_code == 201
+
+def test_filename_with_spaces_and_symbols(monkeypatch):
+    client = make_client(monkeypatch)
+    name = "my report (1).pdf"
+
+    response = upload(client, name)
+
+    assert response.status_code == 201
+
+    listed = client.get("/documents")
+    assert listed.status_code == 200
+    assert name in _listed_sources(listed.json())
+
+    deleted = client.delete("/documents/my%20report%20%281%29.pdf")
+    assert deleted.status_code == 204
+
+def test_question_over_1000_chars_is_422(monkeypatch):
+    client = make_client(monkeypatch)
+    upload(client)
+
+    response = client.post("/ask", json={"question": "a" * 1001})
+
+    assert response.status_code == 422
+
+def test_ask_after_deleting_last_document_is_409(monkeypatch):
+    client = make_client(monkeypatch)
+    upload(client)
+    client.delete("/documents/doc.pdf")
+
+    response = client.post("/ask", json={"question": "What is in the document?"})
+
+    assert response.status_code == 409
+
+def test_failed_embedding_stores_nothing(monkeypatch):
+    class FailingEmbedder:
+        def embed_documents(self, texts):
+            raise RuntimeError("boom")
+
+        def embed_query(self, query):
+            return [1.0, 0.0]
+
+    monkeypatch.setattr("app.services.ingestion.service.load_pdf", lambda path: PAGES)
+    store = ChromaStore(chromadb.EphemeralClient(), collection_name=f"test_{uuid.uuid4().hex}")
+    container = Container(FailingEmbedder(), FakeReranker(), FakeGenerator(), store)
+    # raise_server_exceptions=False makes the client return the 500 instead of re-raising it
+    client = TestClient(create_app(container), raise_server_exceptions=False)
+
+    response = upload(client)
+
+    assert response.status_code == 500
+    assert store.list_sources() == {}
