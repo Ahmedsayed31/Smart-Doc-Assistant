@@ -26,7 +26,10 @@ class RerankingRetriever(Retriever):
     def retrieve(self, query: str, k: int) -> list[ScoredChunk]:
         
         candidates = self.base.retrieve(query=query,k=self.candidates)
-        
+        expected = min(self.candidates, len(self.base.retreivers[0].chunks))
+        if len(candidates) < expected:
+            raise RuntimeError(f"Expected {expected} candidates, got {len(candidates)}")
+
         if not candidates:
             return []
 
@@ -38,6 +41,4 @@ class RerankingRetriever(Retriever):
         return [
             ScoredChunk(chunk=c.chunk,score=float(score))
             for c ,score in paired[:k]]
-
-
 
